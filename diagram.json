@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "author": "31_Dhafi Dzakwan Pratama",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -99.2,
+      "left": 216.8,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -154.9, "left": -153.8, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 6.2,
+      "left": -278.4,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 175.2,
+      "left": -257.4,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 272.62, "left": 242.32, "attrs": {} },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot3",
+      "top": -177.4,
+      "left": -423.4,
+      "attrs": { "travelLength": "30" }
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": 127.4,
+      "left": -490.2,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.2", "lcd1:GND", "black", [ "v0", "h33.64", "v-96" ] ],
+    [ "esp:5V", "lcd1:VCC", "red", [ "h-33.41", "v-259.2" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-76.8", "v125" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-67.2", "v86.7" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "esp:GND.1", "pot1:GND", "black", [ "h0" ] ],
+    [ "esp:34", "pot1:SIG", "green", [ "h0" ] ],
+    [ "esp:GND.3", "bz1:1", "black", [ "h24.04", "v220.8", "h-355.2" ] ],
+    [ "bz1:2", "esp:13", "green", [ "v9.6", "h153.2", "v-105.6" ] ],
+    [ "esp:14", "btn1:1.l", "green", [ "h-196.61", "v-153.6", "h-105.6", "v38.4" ] ],
+    [ "btn1:2.r", "esp:GND.1", "green", [ "h9.8", "v105.8", "h192" ] ],
+    [ "esp:5V", "imu1:VCC", "red", [ "h-23.81", "v38.4", "h336" ] ],
+    [ "imu1:GND", "esp:GND.2", "black", [ "v-201.6", "h-124.72", "v-38.4", "h-67.2", "v-9.6" ] ],
+    [ "esp:22", "imu1:SCL", "green", [ "h0" ] ],
+    [ "esp:21", "imu1:SDA", "green", [ "h0" ] ],
+    [ "pot3:GND", "esp:GND.1", "black", [ "v96", "h62.8", "v201.6" ] ],
+    [ "pot3:VCC", "esp:3V3", "red", [ "h-48", "v76.8", "h403.2", "v86.4" ] ],
+    [ "pot3:SIG", "esp:35", "green", [ "h-28.8", "v162.4" ] ],
+    [ "ntc1:VCC", "esp:3V3", "red", [ "h288", "v-134.4" ] ],
+    [ "ntc1:GND", "esp:GND.1", "black", [ "h0" ] ],
+    [ "esp:32", "ntc1:OUT", "green", [ "h-331.01", "v86.4" ] ]
+  ],
+  "dependencies": {}
+}
